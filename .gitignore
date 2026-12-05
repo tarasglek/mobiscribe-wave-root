@@ -1,0 +1,9 @@
+# never commit firmware/device artifacts
+*.img
+*.zip
+*.apk
+*.bin
+payload.bin
+update.zip
+magisk_patched-*
+wave-root-work/
