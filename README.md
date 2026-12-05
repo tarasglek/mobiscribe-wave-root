@@ -33,7 +33,7 @@ a Magisk-patched boot boots fine).
 | Bootloader | Locked (`ro.boot.flash.locked=1`), OEM unlocking not allowed (`sys.oem_unlock_allowed=0`) |
 | Boot partition size | 64 MiB (`0x4000000`) |
 | Buttons | **Power only** — no volume keys, so no button-combo FEL/recovery entry |
-| USB IDs | Bootloader/fastboot: `1f3a:1007` (Allwinner) |
+| USB IDs | Bootloader/fastboot: `1f3a:1010` (Allwinner) |
 
 ## Prerequisites
 
@@ -52,7 +52,7 @@ device without root:
 
 ```udev
 # /etc/udev/rules.d/51-allwinner-fastboot.rules
-SUBSYSTEM=="usb", ATTR{idVendor}=="1f3a", ATTR{idProduct}=="1007", MODE="0666", GROUP="plugdev"
+SUBSYSTEM=="usb", ATTR{idVendor}=="1f3a", ATTR{idProduct}=="1010", MODE="0666", GROUP="plugdev"
 ```
 
 ## Method overview
@@ -278,7 +278,7 @@ Root survives reboots (verified over power-cycles); the Magisk daemon lives in
 |---|---|
 | Magisk URL download fails instantly | You used `http://`. Cleartext is blocked; use the vendor's `https` URL. |
 | Magisk URL field rejects your `.img` | The field takes OTA zips/payloads only. Use the file-pick flow for raw images, or point it at `update.zip`. |
-| `fastboot` sees no device | Check the udev rule (VID `1f3a`, PID `1007`); replug after `adb reboot bootloader`. |
+| `fastboot` sees no device | Check the udev rule (VID `1f3a`, PID `1010`); replug after `adb reboot bootloader`. |
 | `fastboot getvar partition-size:boot_b` says "not supported" | Known firmware quirk — getvar output for slot partitions is unreliable. The flash itself works. |
 | Device won't boot after flash | Let it retry; u-boot falls back to the other slot. Once booted (or via the `misc`/`bootonce-bootloader` escape hatch), `fastboot flash boot_<slot> stock/boot.img` to restore. |
 | Taps ignored when driving the UI via `input tap` | E-ink refresh lag. `sleep` between taps, re-`uiautomator dump` to re-locate buttons, retry taps. |
